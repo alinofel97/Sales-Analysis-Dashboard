@@ -1,0 +1,43 @@
+// Top Salesperson by Total Revenue
+Top Salesperson by Revenue = 
+VAR SalesBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "SalesAmt", [Total Sales]
+    )
+VAR TopRow = TOPN(1, SalesBySeller, [SalesAmt], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])
+
+// Top Salesperson Revenue Value
+Top Salesperson Revenue = 
+VAR SalesBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "SalesAmt", [Total Sales]
+    )
+VAR TopRow = TOPN(1, SalesBySeller, [SalesAmt], DESC)
+RETURN
+    MAXX(TopRow, [SalesAmt])
+
+// Top Salesperson by Total Orders
+Top Salesperson by Orders = 
+VAR OrdersBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "OrderCount", [Total Transactions]
+    )
+VAR TopRow = TOPN(1, OrdersBySeller, [OrderCount], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])
+
+// Top Salesperson by Average Order Value
+Top Salesperson by AOV = 
+VAR AOVBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "AvgOrderVal", [Average Order Value]
+    )
+VAR TopRow = TOPN(1, AOVBySeller, [AvgOrderVal], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])

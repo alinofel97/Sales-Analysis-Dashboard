@@ -1,0 +1,21 @@
+// Calendar Date Table DAX Formula
+Calendar = 
+ADDCOLUMNS(
+    CALENDAR(
+        MIN('Product-Sales-Region'[OrderDate]),
+        MAX('Product-Sales-Region'[OrderDate])
+    ),
+    "Year", YEAR([Date]),
+    "MonthName", FORMAT([Date], "MMMM"),
+    "MonthNo", MONTH([Date]),
+    "YearMonth", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & QUARTER([Date])
+)
+
+// Delivery Days Calculated Column DAX
+DeliveryDays = 
+DATEDIFF(
+    'Product-Sales-Region'[OrderDate],
+    'Product-Sales-Region'[DeliveryDate],
+    DAY
+)

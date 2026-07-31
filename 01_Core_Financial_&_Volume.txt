@@ -1,0 +1,20 @@
+// Total Sales
+Total Sales = SUM('Product-Sales-Region'[TotalPrice])
+
+// Total Quantity
+Total Qty = SUM('Product-Sales-Region'[Quantity])
+
+// Total Transactions / Orders
+Total Transactions = DISTINCTCOUNT('Product-Sales-Region'[OrderID])
+
+// Total Returns Count
+Total Returns = SUM('Product-Sales-Region'[Returned])
+
+// Return Rate
+Return Rate = DIVIDE([Total Returns], [Total Transactions], 0)
+
+// Average Discount
+Avg Discount = AVERAGE('Product-Sales-Region'[Discount])
+
+// Average Order Value (AOV)
+Average Order Value = DIVIDE([Total Sales], [Total Transactions], 0)

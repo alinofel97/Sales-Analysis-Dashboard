@@ -1,0 +1,47 @@
+// Wholesale Sales Revenue
+Wholesale Sales = 
+CALCULATE(
+    SUM('Product-Sales-Region'[TotalPrice]),
+    'Product-Sales-Region'[CustomerType] = "Wholesale"
+)
+
+// Wholesale Revenue Share %
+Wholesale Revenue Share % = 
+DIVIDE([Wholesale Sales], [Total Sales], 0)
+
+// Wholesale Orders Count
+Wholesale Orders = 
+CALCULATE(
+    DISTINCTCOUNT('Product-Sales-Region'[OrderID]),
+    'Product-Sales-Region'[CustomerType] = "Wholesale"
+)
+
+// Wholesale Orders Text (e.g. 756 Orders)
+Wholesale Orders Text = 
+FORMAT([Wholesale Orders], "#,##0") & " Orders"
+
+// Wholesale Order Share %
+Wholesale Order Share % = 
+DIVIDE([Wholesale Orders], [Total Transactions], 0)
+
+// Top Salesperson by Wholesale Share
+Top Salesperson by Wholesale Share = 
+VAR ShareBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "WholesaleShare", [Wholesale Order Share %]
+    )
+VAR TopRow = TOPN(1, ShareBySeller, [WholesaleShare], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])
+
+// Top Salesperson by Wholesale Orders
+Top Salesperson by Wholesale Orders = 
+VAR OrdersBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "WholesaleOrderCount", [Wholesale Orders]
+    )
+VAR TopRow = TOPN(1, OrdersBySeller, [WholesaleOrderCount], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])

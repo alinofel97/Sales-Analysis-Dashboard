@@ -1,0 +1,47 @@
+// Retail Sales Revenue
+Retail Sales = 
+CALCULATE(
+    SUM('Product-Sales-Region'[TotalPrice]),
+    'Product-Sales-Region'[CustomerType] = "Retail"
+)
+
+// Retail Revenue Share %
+Retail Revenue Share % = 
+DIVIDE([Retail Sales], [Total Sales], 0)
+
+// Retail Orders Count
+Retail Orders = 
+CALCULATE(
+    DISTINCTCOUNT('Product-Sales-Region'[OrderID]),
+    'Product-Sales-Region'[CustomerType] = "Retail"
+)
+
+// Retail Orders Subtitle Text (744 Orders)
+Retail Orders Subtitle = 
+FORMAT([Retail Orders], "#,##0") & " Orders"
+
+// Retail Order Share %
+Retail Order Share % = 
+DIVIDE([Retail Orders], [Total Transactions], 0)
+
+// Top Salesperson by Retail Share
+Top Salesperson by Retail Share = 
+VAR ShareBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "RetailShare", [Retail Order Share %]
+    )
+VAR TopRow = TOPN(1, ShareBySeller, [RetailShare], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])
+
+// Top Salesperson by Retail Orders
+Top Salesperson by Retail Orders = 
+VAR OrdersBySeller = 
+    ADDCOLUMNS(
+        VALUES('Product-Sales-Region'[Salesperson]),
+        "RetailOrderCount", [Retail Orders]
+    )
+VAR TopRow = TOPN(1, OrdersBySeller, [RetailOrderCount], DESC)
+RETURN
+    MAXX(TopRow, 'Product-Sales-Region'[Salesperson])

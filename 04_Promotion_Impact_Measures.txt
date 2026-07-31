@@ -1,0 +1,44 @@
+// Promotional Sales Revenue
+Promo Sales = 
+CALCULATE(
+    SUM('Product-Sales-Region'[TotalPrice]),
+    NOT(ISBLANK('Product-Sales-Region'[Promotion])),
+    'Product-Sales-Region'[Promotion] <> "None"
+)
+
+// Promotional Sales Share %
+Promo Sales Share % = 
+DIVIDE([Promo Sales], [Total Sales], 0)
+
+// Promotional Orders Count
+Promo Orders = 
+CALCULATE(
+    DISTINCTCOUNT('Product-Sales-Region'[OrderID]),
+    NOT(ISBLANK('Product-Sales-Region'[Promotion])),
+    'Product-Sales-Region'[Promotion] <> "None"
+)
+
+// Promotion Usage %
+Promotion Usage % = 
+VAR OrdersWithPromo = [Promo Orders]
+VAR TotalOrders = [Total Transactions]
+RETURN
+    DIVIDE(OrdersWithPromo, TotalOrders, 0)
+
+// Promotion Usage Subtitle
+Promotion Usage Subtitle = "of orders used a code"
+
+// AOV Promoted Orders
+AOV Promoted Orders = 
+CALCULATE(
+    [Average Order Value],
+    NOT(ISBLANK('Product-Sales-Region'[Promotion])),
+    'Product-Sales-Region'[Promotion] <> "None"
+)
+
+// AOV Full Price Orders
+AOV Full Price Orders = 
+CALCULATE(
+    [Average Order Value],
+    ISBLANK('Product-Sales-Region'[Promotion]) || 'Product-Sales-Region'[Promotion] = "None"
+)

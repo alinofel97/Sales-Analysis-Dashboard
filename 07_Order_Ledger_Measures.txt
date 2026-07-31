@@ -1,0 +1,30 @@
+// Order Status Tag Indicator
+Order Status Tag = 
+IF(
+    SELECTEDVALUE('Product-Sales-Region'[Returned]) = 1,
+    "Returned",
+    "Completed"
+)
+
+// Dynamic Status Background Color
+Status Background Color = 
+IF(
+    SELECTEDVALUE('Product-Sales-Region'[Returned]) = 1,
+    "#FADBD8",  // Soft Light Red
+    "#D4EFDF"   // Soft Light Green
+)
+
+// Dynamic Status Text Color
+Status Text Color = 
+IF(
+    SELECTEDVALUE('Product-Sales-Region'[Returned]) = 1,
+    "#78281F",  // Dark Red Text
+    "#145A32"   // Dark Green Text
+)
+
+// Net Sales Excl. Returns
+Net Ledger Sales = 
+CALCULATE(
+    SUM('Product-Sales-Region'[TotalPrice]),
+    'Product-Sales-Region'[Returned] = 0
+)

@@ -1,0 +1,45 @@
+// Bar Color by Total Sales Thresholds
+Bar Color by Sales = 
+VAR CurrentSales = [Total Sales]
+RETURN
+    SWITCH(
+        TRUE(),
+        CurrentSales >= 750000, "#2ECC71",  // Green (Top Performers: Bob, Alice)
+        CurrentSales >= 700000, "#F39C12",  // Orange/Yellow (Mid Performers: Frank, Carlos)
+        "#E74C3C"                          // Red (Lower Performers: Eva, Diana)
+    )
+
+// Dynamic Highlight Top Performer Only
+Top Performer Color = 
+VAR CurrentSales = [Total Sales]
+VAR MaxSales = 
+    MAXX(
+        ALLSELECTED('Product-Sales-Region'[Salesperson]), 
+        [Total Sales]
+    )
+RETURN
+    IF(CurrentSales = MaxSales, "#1B365D", "#D3D3D3")
+
+// Promo Bar Color (Revenue Thresholds)
+Promo Bar Color (Revenue) = 
+VAR PromoSales = [Total Sales]
+RETURN
+    SWITCH(
+        TRUE(),
+        PromoSales >= 1200000, "#2ECC71",  // Green (FREESHIP)
+        PromoSales >= 1000000, "#3498DB",  // Blue (WINTER15 & No Promo)
+        PromoSales >= 900000,  "#F39C12",  // Orange (SAVE10)
+        "#BDC3C7"                          // Grey
+    )
+
+// Promo Bar Color (Brand Palette)
+Promo Code Brand Color = 
+VAR PromoCode = SELECTEDVALUE('Product-Sales-Region'[Promotion], "No Promo")
+RETURN
+    SWITCH(
+        PromoCode,
+        "FREESHIP", "#27AE60",
+        "WINTER15", "#2980B9",
+        "SAVE10",   "#8E44AD",
+        "#7F8C8D"
+    )
