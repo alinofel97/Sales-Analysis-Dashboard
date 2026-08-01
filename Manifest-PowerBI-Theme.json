@@ -1,0 +1,83 @@
+{
+  "name": "Manifest — Sales & Region Ledger",
+  "dataColors": [
+    "#D9A93C",
+    "#3FBFA6",
+    "#5B8DEF",
+    "#E1544B",
+    "#9B7FD4",
+    "#4FBFE0",
+    "#E0A75B",
+    "#8592A3"
+  ],
+  "background": "#0A0E13",
+  "foreground": "#EAF0F6",
+  "tableAccent": "#D9A93C",
+  "good": "#3FBFA6",
+  "neutral": "#8592A3",
+  "bad": "#E1544B",
+  "maximum": "#D9A93C",
+  "center": "#5B8DEF",
+  "minimum": "#171F28",
+  "null": "#232C36",
+  "textClasses": {
+    "callout": {
+      "fontSize": 32,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#EAF0F6"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#EAF0F6"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#8592A3"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#8592A3"
+    }
+  },
+  "visualStyles": {
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#D9A93C" } },
+            "fontSize": 28,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#8592A3" } },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    },
+    "multiRowCard": {
+      "*": {
+        "dataLabels": [
+          {
+            "color": { "solid": { "color": "#EAF0F6" } },
+            "fontSize": 20,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#8592A3" } },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}
